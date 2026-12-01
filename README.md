@@ -5,7 +5,7 @@ property search, market analytics, semantic recommendations,
 real-estate knowledge retrieval, and approval-gated email workflows
 over real MLS data.
 
-> ✅ Weeks 1–11 complete · 🚧 Next: Week 12 Capstone Demo
+> ✅ Weeks 1–12 built · 🗓️ Live capstone demo via WhatsApp coming up
 
 This project is being developed as part of an AI Agentic Engineering
 internship. The system is built incrementally, with new agent
@@ -19,8 +19,9 @@ The project is a conversational real-estate assistant that combines
 AI agents with structured MLS data.
 
 Rather than relying on a single agent for every task, the system uses
-specialized agents for property search, market analysis,
-recommendations, knowledge retrieval, and email drafting. A
+specialized agents for property search, description-based semantic
+search, market analysis, recommendations, knowledge retrieval, and
+email drafting. A
 multi-agent orchestrator routes each message to the right agent — or
 splits mixed questions across several agents in parallel — and the
 results are delivered through a WhatsApp interface, with email drafts
@@ -61,13 +62,15 @@ Agent: 🔎 Listings
 | ✅ | Week 9 | Multi-Agent Orchestration | Coordinator routing across all specialized agents | [`week-09-multi-agent-orchestration`](week-09-multi-agent-orchestration) |
 | ✅ | Week 10 | WhatsApp Layer | End-to-end WhatsApp AI communication interface | [`week-10-whatsapp-layer`](week-10-whatsapp-layer) |
 | ✅ | Week 11 | Email Agents & Safety | Automated email workflows with approval guardrails | [`week-11-email-agents-safety`](week-11-email-agents-safety) |
-| 🚧 | Week 12 | Capstone Demo | Full production multi-agent assistant presentation | — |
+| ✅ | Week 12 | Capstone Demo | Full production multi-agent assistant presentation | [`week-12-capstone`](week-12-capstone) |
 
 Each week's folder has its own `README.md` (what was built, how to run it, test results) and an OpenClaw `SKILL.md`.
 
 ---
 
 ## Architecture
+
+![Architecture diagram](week-12-capstone/docs/architecture.svg)
 
 ```text
                               User
@@ -106,6 +109,7 @@ Each week's folder has its own `README.md` (what was built, how to run it, test 
 | Recommendation | "Show me listings similar to 1118422731" (with comp-validated price checks) | Gemini embeddings + `california_sold` |
 | RAG | "What does DOM mean?" / "What is a list-to-close ratio?" | Indexed reference documents |
 | Email Draft | "Email a weekly market report for Irvine to client@example.com" | Both tables |
+| Semantic Search | "Modern downtown San Diego condo with city views near the water" | Gemini embeddings of `rets_property` remarks |
 
 ---
 
@@ -141,6 +145,7 @@ Each week's folder has its own `README.md` (what was built, how to run it, test 
 | 9 | Orchestrator routing & mixed intents | 43/43 |
 | 10 | WhatsApp handler & formatting | 18/18 |
 | 11 | Email safety guardrails | 29/29 |
+| 12 | Capstone: all suites (routing incl. semantic search, WhatsApp, email safety) | 97/97 |
 
 Weeks 4, 5, 7, 9, 10 and 11 were also run end to end against the local MySQL database; transcripts are in the Week 10 and Week 11 folders.
 
@@ -166,6 +171,7 @@ Install dependencies inside a week's folder with `npm install` (TypeScript weeks
 
 ## Status & Next Steps
 
-- 🚧 **Week 12 Capstone:** live demo over WhatsApp, architecture diagram, demo recording, and written reflection.
+- ✅ **Week 12 Capstone:** integrated assistant, [architecture diagram](week-12-capstone/docs/architecture.svg), [schema annotations](week-12-capstone/docs/schema_annotations.md), [demo script](week-12-capstone/docs/demo_script.md), and [reflection](week-12-capstone/docs/reflection.md).
+- 🗓️ **Next:** 5-minute live demo over WhatsApp and the backup demo recording.
 - Pending live verification: WhatsApp end-to-end through OpenClaw, Week 8 RAG answers with Gemini, and a real approved email send.
 - Known limitations: recommendations cover the 80 listings with cached embeddings; keyword-based routing may miss unusual phrasings.
