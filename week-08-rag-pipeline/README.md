@@ -18,7 +18,12 @@ This project implements a Retrieval-Augmented Generation (RAG) pipeline that ans
 | `san_diego_market_summary.txt` | San Diego market summary from the Week 5 market statistics agent |
 | `glossary_aliases.txt` | Alternate names for key terms (the primer calls the list-to-close ratio the "sale-to-list ratio") |
 
-The original PDFs are kept in `knowledge/` for reference; only the `.txt` files are indexed.
+Only the `.txt` files are indexed.
+
+> **Not included in this repository:** the course documents (`real_estate_primer.txt`, `trestle_metadata.txt`
+> and their original PDFs) are internship materials, so they are not published here. To run the pipeline,
+> place the text versions of the Real Estate Data Analyst Primer and the Trestle Property Metadata in
+> `knowledge/` with those file names. The other three files are my own and are included.
 
 ## 3. Pipeline Architecture
 

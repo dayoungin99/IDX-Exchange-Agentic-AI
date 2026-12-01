@@ -42,7 +42,6 @@ WhatsApp → OpenClaw WhatsApp channel → run_whatsapp.ts
 | `scripts/format_whatsapp.ts` | `formatForWhatsApp()`: listing, market and recommendation cards, mixed sections, length limit |
 | `scripts/simulate_whatsapp.ts` | Runs a scripted conversation against the real database and saves a transcript |
 | `scripts/test_whatsapp.ts` | Test suite (fake orchestrator results; no database, API or WhatsApp) |
-| `whatsapp_demo_transcript.md` | Transcript from the simulator |
 | Week 9 copies | `orchestrator.ts`, `classify_intent.ts`, `agents.ts`, and the Week 4 search scripts |
 
 The only Week 9 change: `recommendationAgent` now also returns street addresses in its data, so the WhatsApp cards can show them.
@@ -72,7 +71,7 @@ Result: **18/18 tests passed**.
 
 ### Simulated conversation (real database)
 
-`scripts/simulate_whatsapp.ts` sends 10 messages through the real handler, orchestrator, agents and MySQL database. The full output is in [`whatsapp_demo_transcript.md`](whatsapp_demo_transcript.md).
+`scripts/simulate_whatsapp.ts` sends 10 messages through the real handler, orchestrator, agents and MySQL database and writes the full replies to `whatsapp_demo_transcript.md` (not included in the repository because it contains real listing data; run the script to regenerate it).
 
 | Message | Reply |
 |---|---|

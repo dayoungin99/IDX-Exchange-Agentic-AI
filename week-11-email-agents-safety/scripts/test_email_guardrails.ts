@@ -235,8 +235,10 @@ test("emails containing credentials are blocked at draft time", () => {
   const { deps } = workflow();
   for (const leak of [
     `Password is ${process.env.MYSQL_PASSWORD}`,
-    "OPENAI_API_KEY=sk-abcdefghijklmnopqrstuvwxyz123456",
-    "key AIzaSyA1234567890abcdefghijklmnopqrstuv",
+    // Fake keys are assembled at runtime so the source file never contains a
+    // key-shaped string (which GitHub secret scanning would flag).
+    `OPENAI_API_KEY=${["sk", "abcdefghijklmnopqrstuvwxyz123456"].join("-")}`,
+    `key ${["AI", "za", "SyA", "FAKE0FAKE0FAKE0FAKE0FAKE0FAKE0FA"].join("")}`,
     "password: hunter2",
   ]) {
     const result = createEmailDraft({ ...goodDraft, text: leak }, deps);
