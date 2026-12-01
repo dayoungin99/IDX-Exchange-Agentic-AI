@@ -1,4 +1,5 @@
 import { conversationalSearch } from "./conversational_search";
+import { closePool } from "./db";
 
 async function main() {
   const userId = process.argv[2];
@@ -16,7 +17,10 @@ async function main() {
     console.log(result.message);
   } catch (error) {
     console.error("Property search failed:", error);
-    process.exit(1);
+    process.exitCode = 1;
+  } finally {
+    // Without this the open MySQL pool keeps the process alive and the call hangs.
+    await closePool();
   }
 }
 

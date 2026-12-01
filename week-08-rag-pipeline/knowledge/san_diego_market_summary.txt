@@ -1,0 +1,22 @@
+Source: Week 5 market statistics agent (run_market_stats.py "San Diego"), california_sold and rets_property tables
+Market Summary: San Diego, CA (residential sales, last 12 months)
+
+Key metrics
+- Homes sold: 4,620
+- Median close price: $950,000
+- Average close price: $1,173,090
+- Average price per square foot: $725
+- Average days on market: 27.6 days
+- List-to-close ratio: 99.5% (homes closed, on average, just under their list price)
+- Active listings (rets_property): 2,198, compared with 4,620 sales in the last 12 months
+
+Monthly trend (number of sales, average close price, average days on market, change in average price from the previous month)
+- March 2026: 319 sales, $1,130,853, 29.6 days (first month in the data)
+- April 2026: 812 sales, $1,161,922, 26.9 days, +2.7%
+- May 2026: 781 sales, $1,170,292, 24.1 days, +0.7%
+- June 2026: 819 sales, $1,251,019, 26.8 days, +6.9%
+- July 2026: 824 sales, $1,142,675, 29.5 days, -8.7%
+- August 2026: 736 sales, $1,176,734, 28.4 days, +3.0%
+- September 2026: 329 sales, $1,122,286, 31.5 days, -4.6%
+
+Year-over-year comparison: not available, because the data has no San Diego sales in the previous 12-month period.

@@ -38,5 +38,7 @@ node --env-file="$HOME/.openclaw/.env" \
 - Replace `<userId>` with a consistent identifier for the user.
 - Replace `<userMessage>` with the user's latest message.
 - Use the same user ID across messages to preserve search filters.
+- Pass short replies (for example "1.2 million", "3", "any") to the script as-is; it reads them as answers to the last follow-up question.
+- If the user says "start over" or names a different city, pass it through; the script starts a new search.
 - Return the CLI output directly to the user.
 - Do not call the Gemini API from the property-search scripts.

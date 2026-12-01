@@ -14,3 +14,8 @@ export async function query<T>(sql: string, params: any[] = []): Promise<T[]> {
 	const [rows] = await pool.execute(sql, params);
 	return rows as T[];
 }
+
+// Close all pooled connections so a CLI process can exit instead of hanging.
+export async function closePool(): Promise<void> {
+	await pool.end();
+}

@@ -3,13 +3,20 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ListingRow } from "./active_listings";
 
-interface UserSession {
+export type FollowUpField = "city" | "maxPrice" | "type" | "beds";
+
+export interface UserSession {
   city?: string;
   maxPrice?: number;
   beds?: number;
   baths?: number;
   type?: string;
   pool?: string;
+  hasView?: string;
+  // Fields the user answered with "any" / "no preference".
+  skipped?: FollowUpField[];
+  // The follow-up question the agent asked last, so a short reply can be read as its answer.
+  lastAsked?: FollowUpField | null;
   lastResults?: ListingRow[];
   conversationStep: number;
 }

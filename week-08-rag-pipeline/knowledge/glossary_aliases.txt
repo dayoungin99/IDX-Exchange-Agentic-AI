@@ -1,0 +1,10 @@
+Source: Project glossary (aliases for terms in the Real Estate Data Analyst Primer and the Week 5 market statistics agent)
+
+List-to-Close Ratio (also called Sale-to-List Ratio or List-to-Sale Ratio)
+The list-to-close ratio is the ratio of ClosePrice to ListPrice. The Real Estate Data Analyst Primer calls the same metric the sale-to-list ratio.
+Formula: List-to-close ratio = ClosePrice / ListPrice. The Week 5 market statistics agent reports it as a percentage: list_to_close_pct = AVG(ClosePrice / ListPrice) * 100.
+A ratio above 1.0 (above 100%) means homes sold above asking price, a sign of a competitive seller's market. A ratio below 1.0 (below 100%) signals buyer leverage or overpriced listings.
+Example: ListPrice $875,000 and ClosePrice $901,000 gives 901,000 / 875,000 = 1.030, so the home sold 3% over asking.
+
+DOM (Days on Market)
+DOM stands for Days on Market: how long a property was listed before going under contract or selling. It is usually the number of calendar days between ListingContractDate and the Pending date or CloseDate. Low DOM signals a hot market; high DOM signals soft demand or an overpriced listing. In the california_sold table the field is DaysOnMarket.

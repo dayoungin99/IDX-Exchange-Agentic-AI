@@ -14,6 +14,7 @@ export function formatPropertyCards(properties: PropertyRow[]): string {
         `Beds: ${property.beds}`,
         `Baths: ${property.baths}`,
         `Square Feet: ${property.sqft}`,
+        `Photos: ${property.PhotoCount ?? 0}`,
         `Type: ${property.type}`,
         `Status: ${property.status}`,
       ].join("\n");

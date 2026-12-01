@@ -1,18 +1,18 @@
 import { query } from "./db";
 
-type PropertyFilters = {
-	city: string | null;
-	maxPrice: number | null;
-	beds: number | null;
-	baths: number | null;
-	sqft: number | null;
-	type: string | null;
-	pool: string | null;
-	hasView: string | null;
-	maxHoa: number | null;
+export type PropertyFilters = {
+	city?: string | null;
+	maxPrice?: number | null;
+	beds?: number | null;
+	baths?: number | null;
+	sqft?: number | null;
+	type?: string | null;
+	pool?: string | null;
+	hasView?: string | null;
+	maxHoa?: number | null;
 };
 
-type ListingRow = Record<string, unknown>;
+export type ListingRow = Record<string, unknown>;
 
 export async function searchActiveListings(filters: PropertyFilters, page = 1,
 limit = 10) {

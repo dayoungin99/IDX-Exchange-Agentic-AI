@@ -1,0 +1,52 @@
+Source: MySQL database schema
+Table: california_sold
+Total columns: 46
+
+The california_sold table contains the following 46 columns:
+
+ListingKey
+ViewYN
+WaterfrontYN
+BasementYN
+PoolPrivateYN
+OriginalListPrice
+CloseDate
+ClosePrice
+ListAgentFirstName
+ListAgentLastName
+Latitude
+Longitude
+UnparsedAddress
+PropertyType
+LivingArea
+ListPrice
+DaysOnMarket
+ListOfficeName
+BuyerOfficeName
+ListAgentFullName
+BuyerAgentFirstName
+BuyerAgentLastName
+AttachedGarageYN
+ParkingTotal
+PropertySubType
+LotSizeAcres
+SubdivisionName
+YearBuilt
+BathroomsTotalInteger
+City
+BedroomsTotal
+PurchaseContractDate
+ListingContractDate
+StateOrProvince
+MiddleOrJuniorSchool
+FireplaceYN
+Stories
+HighSchool
+Levels
+MainLevelBedrooms
+NewConstructionYN
+GarageSpaces
+HighSchoolDistrict
+PostalCode
+AssociationFee
+LotSizeSquareFeet
