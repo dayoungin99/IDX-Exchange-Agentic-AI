@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" width="1200" height="1010" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52606d"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #1f2933; }
+      .subtitle { font-size: 14px; fill: #52606d; }
+      .layer { font-size: 12px; font-weight: 700; fill: #7b8794; letter-spacing: 1.5px; }
+      .box-title { font-size: 15px; font-weight: 700; fill: #1f2933; }
+      .box-text { font-size: 12px; fill: #3e4c59; }
+      .small { font-size: 11px; fill: #52606d; }
+      .tag { font-size: 10.5px; font-weight: 700; }
+      .line { stroke: #52606d; stroke-width: 1.6; fill: none; }
+      .line-green { stroke: #2f855a; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1010" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="52" class="title">IDX Multi-Agent Real Estate Assistant — Architecture</text>
+  <text x="40" y="78" class="subtitle">WhatsApp → OpenClaw → handler → orchestrator → six specialized agents → MySQL (rets_property + california_sold), documents, Gemini, Gmail</text>
+
+  <!-- ============ LAYER 1: CHANNEL ============ -->
+  <text x="40" y="122" class="layer">CHANNEL</text>
+  <rect x="40" y="134" width="190" height="70" rx="10" fill="#f0f4f8" stroke="#9aa5b1"/>
+  <text x="135" y="163" text-anchor="middle" class="box-title">👤 User</text>
+  <text x="135" y="183" text-anchor="middle" class="box-text">phone · WhatsApp chat</text>
+
+  <rect x="300" y="134" width="250" height="70" rx="10" fill="#e6fffa" stroke="#38b2ac"/>
+  <text x="425" y="160" text-anchor="middle" class="box-title">WhatsApp</text>
+  <text x="425" y="180" text-anchor="middle" class="box-text">linked device (QR login)</text>
+  <text x="425" y="196" text-anchor="middle" class="small">Markdown → WhatsApp formatting</text>
+
+  <rect x="620" y="134" width="540" height="70" rx="10" fill="#e6fffa" stroke="#38b2ac"/>
+  <text x="890" y="160" text-anchor="middle" class="box-title">OpenClaw Gateway (Week 0–1)</text>
+  <text x="890" y="180" text-anchor="middle" class="box-text">WhatsApp channel · agent session · skill: SKILL.md → run_whatsapp.ts</text>
+  <text x="890" y="196" text-anchor="middle" class="small">typing indicator · message chunking (4,000 chars)</text>
+
+  <path d="M230 169 H296" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path d="M550 169 H616" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- ============ LAYER 2: HANDLER ============ -->
+  <text x="40" y="250" class="layer">INTERFACE</text>
+  <rect x="40" y="262" width="1120" height="74" rx="10" fill="#ebf8ff" stroke="#4299e1"/>
+  <text x="60" y="290" class="box-title">WhatsApp Handler — onWhatsAppMessage()  (Week 10)</text>
+  <text x="60" y="312" class="box-text">one session per sender number · help / reset · media notice · friendly errors · 3,500-char replies · listing / market / recommendation cards</text>
+  <text x="60" y="328" class="box-text">"approve &lt;ID&gt;" / "cancel &lt;ID&gt;" / "drafts" → Email Workflow (bypasses the agents) · "yes" / "send it" never approve</text>
+  <path d="M890 204 V258" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- ============ LAYER 3: ORCHESTRATOR ============ -->
+  <text x="40" y="382" class="layer">ORCHESTRATION</text>
+  <rect x="40" y="394" width="1120" height="74" rx="10" fill="#faf5ff" stroke="#9f7aea"/>
+  <text x="60" y="422" class="box-title">Multi-Agent Orchestrator — orchestrate()  (Week 9)</text>
+  <text x="60" y="444" class="box-text">classifyIntent(): keyword rules, no LLM call → search · semantic · market · recommend · knowledge · email · mixed · unknown</text>
+  <text x="60" y="460" class="box-text">mixed = search + market in parallel (Promise.all) · follow-up replies continue the search · one failing agent never breaks the reply</text>
+  <path d="M600 336 V390" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- ============ LAYER 4: AGENTS ============ -->
+  <text x="40" y="514" class="layer">AGENTS</text>
+
+  <!-- agent boxes: x = 40, 228, 416, 604, 792, 980 ; width 180 -->
+  <g>
+    <rect x="40" y="526" width="180" height="150" rx="10" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="130" y="552" text-anchor="middle" class="box-title">Property Search</text>
+    <text x="130" y="570" text-anchor="middle" class="small">Weeks 2–4 · TypeScript</text>
+    <text x="130" y="594" text-anchor="middle" class="box-text">NL parser → filters</text>
+    <text x="130" y="611" text-anchor="middle" class="box-text">multi-turn follow-ups</text>
+    <text x="130" y="628" text-anchor="middle" class="box-text">≤ 50 rows / query</text>
+
+    <rect x="228" y="526" width="180" height="150" rx="10" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="318" y="552" text-anchor="middle" class="box-title">Semantic Search</text>
+    <text x="318" y="570" text-anchor="middle" class="small">Week 6 · Python</text>
+    <text x="318" y="594" text-anchor="middle" class="box-text">description → embedding</text>
+    <text x="318" y="611" text-anchor="middle" class="box-text">cosine similarity, top 5</text>
+    <rect x="263" y="620" width="110" height="20" rx="10" fill="#fefcbf" stroke="#d69e2e"/>
+    <text x="318" y="634" text-anchor="middle" class="tag" fill="#975a16">ALLOW_GEMINI=1</text>
+
+    <rect x="416" y="526" width="180" height="150" rx="10" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="506" y="552" text-anchor="middle" class="box-title">Market Stats</text>
+    <text x="506" y="570" text-anchor="middle" class="small">Week 5 · Python</text>
+    <text x="506" y="594" text-anchor="middle" class="box-text">median · DOM · $/sq ft</text>
+    <text x="506" y="611" text-anchor="middle" class="box-text">list-to-close ratio</text>
+    <text x="506" y="628" text-anchor="middle" class="box-text">12-month trend</text>
+
+    <rect x="604" y="526" width="180" height="150" rx="10" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="694" y="552" text-anchor="middle" class="box-title">Recommendation</text>
+    <text x="694" y="570" text-anchor="middle" class="small">Week 7 · Python</text>
+    <text x="694" y="594" text-anchor="middle" class="box-text">60% structured +</text>
+    <text x="694" y="611" text-anchor="middle" class="box-text">40% semantic score</text>
+    <text x="694" y="628" text-anchor="middle" class="box-text">comp-validated price</text>
+
+    <rect x="792" y="526" width="180" height="150" rx="10" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="882" y="552" text-anchor="middle" class="box-title">RAG Knowledge</text>
+    <text x="882" y="570" text-anchor="middle" class="small">Week 8 · Python</text>
+    <text x="882" y="594" text-anchor="middle" class="box-text">chunk · embed · retrieve</text>
+    <text x="882" y="611" text-anchor="middle" class="box-text">grounded, cited answer</text>
+    <rect x="827" y="620" width="110" height="20" rx="10" fill="#fefcbf" stroke="#d69e2e"/>
+    <text x="882" y="634" text-anchor="middle" class="tag" fill="#975a16">ALLOW_GEMINI=1</text>
+
+    <rect x="980" y="526" width="180" height="150" rx="10" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="1070" y="552" text-anchor="middle" class="box-title">Email Draft</text>
+    <text x="1070" y="570" text-anchor="middle" class="small">Week 11 · TypeScript</text>
+    <text x="1070" y="594" text-anchor="middle" class="box-text">market report · alerts</text>
+    <text x="1070" y="611" text-anchor="middle" class="box-text">summary · digest</text>
+    <text x="1070" y="628" text-anchor="middle" class="box-text">draft only, never sends</text>
+    <!-- data used by each agent -->
+    <rect x="110" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="130" y="663" text-anchor="middle" class="tag" fill="#276749">rets</text>
+    <rect x="269" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="289" y="663" text-anchor="middle" class="tag" fill="#276749">rets</text><rect x="315" y="650" width="52" height="18" rx="9" fill="#fffff0" stroke="#d69e2e"/><text x="341" y="663" text-anchor="middle" class="tag" fill="#975a16">Gemini</text>
+    <rect x="463" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="483" y="663" text-anchor="middle" class="tag" fill="#276749">sold</text><rect x="509" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="529" y="663" text-anchor="middle" class="tag" fill="#276749">rets</text>
+    <rect x="651" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="671" y="663" text-anchor="middle" class="tag" fill="#276749">rets</text><rect x="697" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="717" y="663" text-anchor="middle" class="tag" fill="#276749">sold</text>
+    <rect x="833" y="650" width="40" height="18" rx="9" fill="#fff5f7" stroke="#d53f8c"/><text x="853" y="663" text-anchor="middle" class="tag" fill="#97266d">docs</text><rect x="879" y="650" width="52" height="18" rx="9" fill="#fffff0" stroke="#d69e2e"/><text x="905" y="663" text-anchor="middle" class="tag" fill="#975a16">Gemini</text>
+    <rect x="1002" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="1022" y="663" text-anchor="middle" class="tag" fill="#276749">sold</text><rect x="1048" y="650" width="40" height="18" rx="9" fill="#f0fff4" stroke="#38a169"/><text x="1068" y="663" text-anchor="middle" class="tag" fill="#276749">rets</text><rect x="1094" y="650" width="44" height="18" rx="9" fill="#fff5f5" stroke="#e53e3e"/><text x="1116" y="663" text-anchor="middle" class="tag" fill="#9b2c2c">email</text>
+  </g>
+
+  <!-- orchestrator -> agents -->
+  <path d="M130 468 V522" class="line" marker-end="url(#arrow)"/>
+  <path d="M318 468 V522" class="line" marker-end="url(#arrow)"/>
+  <path d="M506 468 V522" class="line" marker-end="url(#arrow)"/>
+  <path d="M694 468 V522" class="line" marker-end="url(#arrow)"/>
+  <path d="M882 468 V522" class="line" marker-end="url(#arrow)"/>
+  <path d="M1070 468 V522" class="line" marker-end="url(#arrow)"/>
+  <!-- semantic results feed recommendation -->
+  <path d="M318 676 C318 700, 694 700, 694 680" class="line-green" marker-end="url(#arrowGreen)"/>
+  <text x="506" y="714" text-anchor="middle" class="small" fill="#2f855a">"show me similar ones" reuses the last results</text>
+
+  <!-- ============ LAYER 5: DATA ============ -->
+  <text x="40" y="768" class="layer">DATA &amp; SERVICES</text>
+
+  <rect x="40" y="780" width="368" height="150" rx="10" fill="#f0fff4" stroke="#38a169"/>
+  <text x="224" y="808" text-anchor="middle" class="box-title">MySQL · MLS data</text>
+  <rect x="58" y="822" width="164" height="94" rx="8" fill="#ffffff" stroke="#68d391"/>
+  <text x="140" y="844" text-anchor="middle" class="box-title" font-size="13">rets_property</text>
+  <text x="140" y="864" text-anchor="middle" class="small">55,212 active listings</text>
+  <text x="140" y="881" text-anchor="middle" class="small">126 columns</text>
+  <text x="140" y="898" text-anchor="middle" class="small">search · remarks · photos</text>
+  <rect x="228" y="822" width="164" height="94" rx="8" fill="#ffffff" stroke="#68d391"/>
+  <text x="310" y="844" text-anchor="middle" class="box-title" font-size="13">california_sold</text>
+  <text x="310" y="864" text-anchor="middle" class="small">98,552 sold transactions</text>
+  <text x="310" y="881" text-anchor="middle" class="small">46 columns</text>
+  <text x="310" y="898" text-anchor="middle" class="small">comps · market trends</text>
+
+  <rect x="430" y="780" width="230" height="150" rx="10" fill="#fffff0" stroke="#d69e2e"/>
+  <text x="545" y="808" text-anchor="middle" class="box-title">Google Gemini</text>
+  <text x="545" y="832" text-anchor="middle" class="box-text">gemini-embedding-001</text>
+  <text x="545" y="850" text-anchor="middle" class="box-text">gemini-2.5-flash (RAG answers)</text>
+  <text x="545" y="876" text-anchor="middle" class="small">embedding_cache.json</text>
+  <text x="545" y="892" text-anchor="middle" class="small">(80 listings, reused by Week 7)</text>
+  <text x="545" y="914" text-anchor="middle" class="small">off unless ALLOW_GEMINI=1</text>
+
+  <rect x="682" y="780" width="230" height="150" rx="10" fill="#fff5f7" stroke="#d53f8c"/>
+  <text x="797" y="808" text-anchor="middle" class="box-title">Knowledge Documents</text>
+  <text x="797" y="832" text-anchor="middle" class="box-text">Data Analyst Primer</text>
+  <text x="797" y="850" text-anchor="middle" class="box-text">Trestle RESO metadata</text>
+  <text x="797" y="868" text-anchor="middle" class="box-text">california_sold schema</text>
+  <text x="797" y="886" text-anchor="middle" class="box-text">market summary · glossary</text>
+  <text x="797" y="910" text-anchor="middle" class="small">261 chunks · cached embeddings</text>
+
+  <rect x="934" y="780" width="226" height="150" rx="10" fill="#fff5f5" stroke="#e53e3e"/>
+  <text x="1047" y="808" text-anchor="middle" class="box-title">Email Workflow</text>
+  <text x="1047" y="830" text-anchor="middle" class="box-text">drafts.json (pending)</text>
+  <text x="1047" y="848" text-anchor="middle" class="box-text">"approve &lt;ID&gt;" by same user</text>
+  <text x="1047" y="866" text-anchor="middle" class="box-text">guardrails re-checked</text>
+  <text x="1047" y="884" text-anchor="middle" class="box-text">→ Gmail (nodemailer)</text>
+  <rect x="972" y="896" width="150" height="20" rx="10" fill="#fed7d7" stroke="#e53e3e"/>
+  <text x="1047" y="910" text-anchor="middle" class="tag" fill="#9b2c2c">EMAIL_SEND_ENABLED=1</text>
+
+  <!-- agents -> data: one bus -->
+  <path d="M40 732 H1160" stroke="#cbd2d9" stroke-width="1.2" fill="none"/>
+  <path d="M600 718 V770" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="612" y="752" class="small">queries &amp; API calls (tags on each agent show which)</text>
+
+  <!-- handler approve -> email workflow (right edge) -->
+  <path d="M1160 330 C1185 330, 1185 600, 1185 730 C1185 770, 1170 778, 1160 782" class="line-green" marker-end="url(#arrowGreen)"/>
+  <text x="1178" y="512" class="small" fill="#2f855a" transform="rotate(90 1178 512)">approve &lt;ID&gt; (human)</text>
+
+  <!-- Legend -->
+  <g transform="translate(40, 962)">
+    <rect x="0" y="-12" width="14" height="14" rx="3" fill="#fffaf0" stroke="#dd6b20"/>
+    <text x="22" y="0" class="small">agent</text>
+    <rect x="80" y="-12" width="14" height="14" rx="3" fill="#fefcbf" stroke="#d69e2e"/>
+    <text x="102" y="0" class="small">calls Gemini only when ALLOW_GEMINI=1</text>
+    <rect x="345" y="-12" width="14" height="14" rx="3" fill="#fed7d7" stroke="#e53e3e"/>
+    <text x="367" y="0" class="small">sends email only when EMAIL_SEND_ENABLED=1 and a human approves</text>
+    <path d="M770 -5 H810" class="line-green" marker-end="url(#arrowGreen)"/>
+    <text x="818" y="0" class="small">state reused across messages</text>
+    <text x="0" y="26" class="small">Guardrails: parameterized SQL · ≤ 50 rows per query · secrets blocked in emails and redacted in logs · drafts expire in 24 h · max 5 emails/hour</text>
+  </g>
+</svg>
